@@ -1,96 +1,420 @@
-<!DOCTYPE html>
-<html lang="vi">
+!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Giới thiệu bản thân —  Vũ Thái Hòa</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Phùng Gia Hoàng. • 12A1 | Mùa thu Hà Nội</title>
+
+    <!-- Google Fonts: Playfair Display (Serif cổ điển) & Be Vietnam Pro (Nội dung hiện đại) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ivory: '#FAF7F2',      /* Nền giấy ngà ấm */
+                        sand: '#F1EAE0',       /* Nền thẻ phụ */
+                        amberThu: '#C88A2E',   /* Vàng nắng thu / hổ phách */
+                        terracotta: '#A0522D', /* Cam đất */
+                        moss: '#3E4E3C',       /* Xanh rêu trầm */
+                        ink: '#2C2623',        /* Chữ nâu đậm */
+                        mutedInk: '#5E534C',   /* Chữ phụ nâu nhạt */
+                    }
+                }
+            }
         }
-      }
-    };
-  </script>
+    </script>
+
+    <style>
+        /* Nền giấy tạp chí ấm áp, tối giản */
+        body {
+            background-color: #FAF7F2;
+            color: #2C2623;
+            background-image: radial-gradient(rgba(200, 138, 46, 0.06) 1px, transparent 0);
+            background-size: 28px 28px;
+        }
+
+        /* Khung ảnh vòm cổ điển (Arch Frame) */
+        .arch-frame {
+            border-radius: 9999px 9999px 18px 18px;
+        }
+
+        /* Đường kẻ mảnh mang chất tạp chí Editorial */
+        .editorial-rule {
+            border-top: 1px solid rgba(44, 38, 35, 0.14);
+        }
+
+        /* Chữ cái đầu đoạn kiểu tạp chí (Drop cap) */
+        .drop-cap::first-letter {
+            font-family: "Playfair Display", Georgia, serif;
+            font-weight: 700;
+            font-size: 3.1rem;
+            line-height: 0.85;
+            float: left;
+            padding-right: 0.55rem;
+            padding-top: 0.15rem;
+            color: #A0522D;
+        }
+
+        /* Bù trừ chiều cao header khi cuộn tới các mục */
+        section, [id] {
+            scroll-margin-top: 84px;
+        }
+
+        /* Trạng thái active trên thanh điều hướng */
+        .nav-item {
+            position: relative;
+        }
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background-color: #C88A2E;
+            transition: width 0.25s ease;
+        }
+        .nav-item.active::after,
+        .nav-item:hover::after {
+            width: 100%;
+        }
+        .nav-item.active {
+            color: #A0522D;
+        }
+    </style>
 </head>
-<body class="min-h-screen bg-gradient-to-b from-emerald-50/70 via-slate-50 to-slate-100 text-slate-800 antialiased flex flex-col">
+<body class="min-h-screen flex flex-col antialiased selection:bg-amberThu/25 selection:text-ink">
 
-  <header class="sticky top-0 z-10 backdrop-blur bg-white/80 border-b border-slate-200/80">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-      <a href="#top" class="font-semibold text-sm sm:text-base text-slate-900 tracking-tight">
-        Profile Cá Nhân
-      </a>
-      <nav aria-label="Điều hướng" class="flex items-center gap-4 text-xs sm:text-sm text-slate-600">
-        <a href="#gioi-thieu" class="hover:text-emerald-700 transition-colors">Giới thiệu</a>
-        <a href="#thong-tin" class="hover:text-emerald-700 transition-colors">Thông tin</a>
-        <a href="#so-thich" class="hover:text-emerald-700 transition-colors">Sở thích</a>
-      </nav>
-    </div>
-  </header>
+    <!-- 1. THANH ĐIỀU HƯỚNG TỐI GIẢN (EDITORIAL TOPBAR) -->
+    <header class="sticky top-0 z-50 bg-ivory/90 backdrop-blur-md border-b border-ink/10">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Logo chữ serif "Hoàng." -->
+            <a href="#trang-chu" class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-ink hover:text-terracotta transition-colors">
+                Hoàng<span class="text-amberThu">.</span>
+            </a>
 
- 
-  <main id="top" class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">
-   
-    <section id="gioi-thieu" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
-      <div class="flex flex-col sm:flex-row sm:items-center gap-5 pb-6 border-b border-slate-100">
-        <div class="w-16 h-16 rounded-2xl bg-emerald-600 text-white font-bold text-xl flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
-          TH
+            <!-- Menu Desktop (Không có mục Liên hệ) -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-mutedInk" aria-label="Điều hướng chính">
+                <a href="#trang-chu" class="nav-item active transition-colors">Trang chủ</a>
+                <a href="#ve-ban-than" class="nav-item transition-colors">Về bản thân</a>
+                <a href="#lop-12a1" class="nav-item transition-colors">Lớp 12A1</a>
+                <a href="#mua-thu-ha-noi" class="nav-item transition-colors">Mùa thu Hà Nội</a>
+            </nav>
+
+            <!-- Nút menu trên di động -->
+            <button id="menu-toggle" type="button" class="md:hidden p-2 rounded-lg text-ink hover:bg-sand transition-colors" aria-label="Mở menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+            </button>
         </div>
-        <div class="space-y-1">
-          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/70">
-            Học sinh 12A1
-          </span>
-          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-          Vũ Thái Hòa
-          </h1>
-          <p class="text-sm text-slate-500">Quê quán: Hưng 
-             Yên</p>
+
+        <!-- Menu thả xuống trên di động -->
+        <div id="mobile-menu" class="hidden md:hidden bg-ivory border-t border-ink/10 px-5 py-4 space-y-2 shadow-sm">
+            <a href="#trang-chu" class="mobile-link block py-2 text-sm font-semibold text-terracotta">Trang chủ</a>
+            <a href="#ve-ban-than" class="mobile-link block py-2 text-sm font-medium text-ink hover:text-terracotta">Về bản thân</a>
+            <a href="#lop-12a1" class="mobile-link block py-2 text-sm font-medium text-ink hover:text-terracotta">Lớp 12A1</a>
+            <a href="#mua-thu-ha-noi" class="mobile-link block py-2 text-sm font-medium text-ink hover:text-terracotta">Mùa thu Hà Nội</a>
         </div>
-      </div>
+    </header>
 
-      
+    <!-- 2. HERO SECTION BẤT ĐỐI XỨNG (EDITORIAL COVER) -->
+    <section id="trang-chu" class="max-w-6xl w-full mx-auto px-5 sm:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-    <!-- Lưới thông tin tóm tắt -->
-    <section id="thong-tin" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
-        <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Họ và tên</p>
-        <p class="mt-1.5 text-base font-semibold text-slate-900"> Vũ Thái Hòa</p>
-      </div>
-      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
-        <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Lớp</p>
-        <p class="mt-1.5 text-base font-semibold text-slate-900">12A1</p>
-      </div>
-      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
-        <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Quê quán</p>
-        <p class="mt-1.5 text-base font-semibold text-slate-900">Hưng Yên</p>
-      </div>
+            <!-- Cột trái: Tiêu đề nghệ thuật & Thông tin bắt buộc -->
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-moss">
+                    <span class="w-8 h-px bg-moss"></span>
+                    <span>Số đặc biệt • Niên khóa 2024 – 2026</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight text-ink">
+                    Chuyện của Hoàng &amp;
+                    <span class="italic font-semibold text-terracotta block mt-1">
+                        Mùa thu Hà Nội
+                    </span>
+                </h1>
+
+                <!-- Dòng tóm tắt ngắn gọn chứa đủ 3 thông tin bắt buộc -->
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm sm:text-base font-medium text-mutedInk border-y border-ink/15 py-3.5">
+                    <span class="text-ink font-semibold">Phùng Gia Hoàng</span>
+                    <span class="text-amberThu">•</span>
+                    <span>12/11/2009</span>
+                    <span class="text-amberThu">•</span>
+                    <span>12A1</span>
+                    <span class="text-amberThu">•</span>
+                    <span class="text-moss font-semibold">THPT Bắc Yên Sơn</span>
+                </div>
+
+                <p class="text-mutedInk text-base sm:text-lg leading-relaxed max-w-xl">
+                    Một góc tạp chí nhỏ lưu giữ những dòng cảm nhận dịu êm về năm cuối cấp đầy ý nghĩa, về tập thể 12A1 gắn bó và sắc vàng rất riêng của mùa thu Hà Nội.
+                </p>
+
+                <div class="pt-2 flex flex-wrap gap-3">
+                    <a href="#mua-thu-ha-noi" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink text-ivory text-sm font-semibold hover:bg-terracotta transition-colors">
+                        Đọc trang thu Hà Nội
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                        </svg>
+                    </a>
+                    <a href="#lop-12a1" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-ink/25 text-ink text-sm font-semibold hover:border-amberThu hover:text-terracotta transition-colors">
+                        Về lớp 12A1
+                    </a>
+                </div>
+            </div>
+
+            <!-- Cột phải: Khung ảnh vòm cổ điển (Arch Frame) -->
+            <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                <div class="relative w-full max-w-sm">
+                    <!-- Viền mảnh trang trí lệch phía sau -->
+                    <div class="absolute -inset-2.5 sm:-inset-3.5 translate-x-2 translate-y-2 arch-frame border border-amberThu/45 pointer-events-none"></div>
+                    <!-- Ảnh thật mùa thu lá vàng -->
+                    <div class="relative arch-frame overflow-hidden bg-sand shadow-xl shadow-ink/10 aspect-[4/5]">
+                        <img
+                            src="https://images.unsplash.com/photo-1508253730651-e5ace80a7025?auto=format&fit=crop&w=900&q=80"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x1000/F1EAE0/A0522D?text=Mua+Thu+Ha+Noi';"
+                            alt="Con đường mùa thu ngập tràn sắc lá vàng ấm áp"
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <p class="mt-4 text-right font-serif italic text-sm text-mutedInk">
+                        “Thu về nhẹ trên từng tán lá vàng.”
+                    </p>
+                </div>
+            </div>
+
+        </div>
     </section>
 
-    <!-- Sở thích -->
-    <section id="so-thich" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-4">
-      <div class="flex items-center justify-between">
-        <h2 class="text-lg font-semibold text-slate-900">Sở thích</h2>
-        <span class="text-xs text-slate-400">3 mục</span>
-      </div>
-      <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm font-medium">
-        <li class="rounded-xl bg-emerald-50/80 border border-emerald-200/70 text-emerald-900 px-4 py-3">
-          Chụp ảnh thiên nhiên
-        </li>
-        <li class="rounded-xl bg-slate-50 border border-slate-200/80 text-slate-800 px-4 py-3">
-          Tham gia các hoạt động ngoại khóa
-        </li>
-        <li class="rounded-xl bg-slate-50 border border-slate-200/80 text-slate-800 px-4 py-3">
-          Đọc sách khoa học
-        </li>
-      </ul>
-    </section>
-  </main>
+    <!-- 3. PHẦN "ĐÔI NÉT VỀ BẢN THÂN" & "TẬP THỂ 12A1 - THPT BẮC YÊN SƠN" -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 pb-20 space-y-20">
 
-  </footer>
+        <section class="editorial-rule pt-14 sm:pt-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+
+                <!-- Cột trái: Đôi nét về bản thân (5 cột) -->
+                <article id="ve-ban-than" class="lg:col-span-5 bg-sand/75 rounded-3xl p-7 sm:p-9 border border-ink/10 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <span class="inline-block text-xs font-bold uppercase tracking-[0.18em] text-terracotta">
+                            01 / Đôi nét về bản thân
+                        </span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-snug">
+                            Chàng trai tháng 11 &amp; những sở thích bình dị
+                        </h2>
+                        <p class="drop-cap text-mutedInk text-[15px] leading-relaxed">
+                            Mình là <strong class="text-ink">Phùng Gia Hoàng</strong>, sinh ngày <strong class="text-ink">12/11/2009</strong> — đúng những ngày trời se lạnh đẹp nhất của cuối thu. Với mình, mùa thu luôn gợi cảm giác nhẹ nhàng, sâu lắng để tập trung học tập và suy ngẫm về chặng đường phía trước.
+                        </p>
+                        <p class="text-mutedInk text-[15px] leading-relaxed">
+                            Ngoài giờ lên lớp tại Trường THPT Bắc Kiến Xương, mình thích nghe nhạc acoustic nhẹ nhàng, đọc sách và lưu lại những khoảnh khắc đời thường của năm học cuối cấp.
+                        </p>
+                    </div>
+
+                    <!-- Bảng thông tin nhanh kiểu tạp chí -->
+                    <dl class="mt-7 pt-5 border-t border-ink/10 grid grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <dt class="text-xs uppercase tracking-wider text-mutedInk">Họ và tên</dt>
+                            <dd class="mt-0.5 font-semibold text-ink">Phùng Gia Hoàng</dd>
+                        </div>
+                        <div>
+                            <dt class="text-xs uppercase tracking-wider text-mutedInk">Ngày sinh</dt>
+                            <dd class="mt-0.5 font-semibold text-ink">12/11/2009</dd>
+                        </div>
+                    </dl>
+                </article>
+
+                <!-- Cột phải: Tập thể 12A1 - THPT Bắc Yên Sơn (7 cột) -->
+                <article id="lop-12a1" class="lg:col-span-7 bg-white/80 rounded-3xl p-7 sm:p-9 border border-ink/10 shadow-sm flex flex-col justify-between">
+                    <div class="space-y-5">
+                        <div class="flex items-center justify-between gap-4">
+                            <span class="text-xs font-bold uppercase tracking-[0.18em] text-moss">
+                                02 / Tập thể lớp 12A1
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-moss/10 text-moss text-xs font-semibold">
+                                THPT Bắc Kiến Xương
+                            </span>
+                        </div>
+
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-snug">
+                            Tập thể 12A1 — Thanh xuân rực rỡ năm cuối cấp
+                        </h2>
+
+                        <!-- Thẻ trích dẫn kiểu Editorial -->
+                        <blockquote class="border-l-4 border-amberThu pl-5 py-1 my-4">
+                            <p class="font-serif italic text-lg sm:text-xl text-ink leading-relaxed">
+                                “Cùng nhau đi qua những buổi sáng se lạnh, những giờ ôn thi đầy quyết tâm để sau này nhìn lại, 12A1 luôn là ký ức ấm áp nhất.”
+                            </p>
+                        </blockquote>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 text-mutedInk text-[15px] leading-relaxed">
+                            <p>
+                                Lớp mình là một tập thể gắn bó, nhiệt huyết dưới mái trường <strong class="text-ink">THPT Bắc Yên Sơn</strong>. Dù năm lớp 12 bận rộn với kỳ thi quan trọng, mọi người vẫn luôn sẻ chia và động viên nhau từng ngày.
+                            </p>
+                            <p>
+                                Mục tiêu lớn nhất của mình và các bạn 12A1 trong năm học này là ôn tập thật vững vàng, bứt phá hết mình và cùng nhau chạm tay vào cánh cửa ước mơ.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-7 pt-5 border-t border-ink/10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-moss">
+                        <span>• Lớp 12A1</span>
+                        <span>• Trường THPT Bắc Kiến Xương </span>
+                        <span>• Quyết tâm mùa thi 2026</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 4. PHẦN "MÙA THU HÀ NỘI TRONG MẮT MÌNH" (3 KHUNG ẢNH ĐAN XEN, KHÔNG CÓ POPUP) -->
+        <section id="mua-thu-ha-noi" class="editorial-rule pt-14 sm:pt-16 space-y-12">
+            <div class="max-w-2xl space-y-3">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-amberThu">
+                    03 / Chuyên mục đặc biệt
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink tracking-tight">
+                    Mùa thu Hà Nội trong mắt mình
+                </h2>
+                <p class="text-mutedInk text-base leading-relaxed">
+                    Ba lát cắt dịu dàng làm nên nét duyên rất riêng của Hà Nội mỗi độ giao mùa — từ sắc lá vàng rơi trên phố cổ đến hương cốm mới bên tách trà chiều.
+                </p>
+            </div>
+
+            <div class="space-y-12 sm:space-y-14">
+
+                <!-- Mục 1: Phố Phan Đình Phùng mùa lá vàng rơi -->
+                <article class="grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-10 items-center">
+                    <div class="md:col-span-6 overflow-hidden rounded-2xl bg-sand shadow-md shadow-ink/5">
+                        <img
+                            src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=900&q=80"
+                            onerror="this.onerror=null;this.src='https://placehold.co/900x600/F1EAE0/C88A2E?text=Pho+Phan+Dinh+Phung';"
+                            alt="Hàng cây lá vàng và nắng thu xuyên qua kẽ lá"
+                            class="w-full h-64 sm:h-72 object-cover"
+                        >
+                    </div>
+                    <div class="md:col-span-6 space-y-3">
+                        <span class="font-serif italic text-lg text-amberThu font-semibold">Chương I</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ink">
+                            Phố Phan Đình Phùng mùa lá vàng rơi
+                        </h3>
+                        <p class="text-mutedInk text-[15px] leading-relaxed">
+                            Nắng thu hanh vàng xuyên qua từng kẽ lá sấu cổ thụ, rải xuống mặt đường một thảm lá êm dịu. Thoảng trong gió là hương hoa sữa nồng nàn vừa đủ, khiến nhịp sống phố phường như chậm lại để người ta kịp tận hưởng vẻ đẹp bình yên của mùa thu.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Mục 2: Hồ Gươm & Tháp Rùa dịu êm (Đan xen ảnh bên phải) -->
+                <article class="grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-10 items-center">
+                    <div class="md:col-span-6 overflow-hidden rounded-2xl bg-sand shadow-md shadow-ink/5 md:order-2">
+                        <img
+                            src="https://images.unsplash.com/photo-1555921015-5532091f6026?auto=format&fit=crop&w=900&q=80"
+                            onerror="this.onerror=null;this.src='https://placehold.co/900x600/F1EAE0/3E4E3C?text=Ho+Guom+Ha+Noi';"
+                            alt="Khung cảnh Hồ Gươm và Tháp Rùa bình yên trong gió heo may"
+                            class="w-full h-64 sm:h-72 object-cover"
+                        >
+                    </div>
+                    <div class="md:col-span-6 space-y-3 md:order-1 md:text-right">
+                        <span class="font-serif italic text-lg text-moss font-semibold">Chương II</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ink">
+                            Hồ Gươm &amp; Tháp Rùa dịu êm trong gió heo may
+                        </h3>
+                        <p class="text-mutedInk text-[15px] leading-relaxed">
+                            Sớm thu ven hồ là khoảng thời gian trong trẻo nhất. Mặt nước xanh phẳng lặng gợn nhẹ theo làn gió heo may se lạnh, bóng Tháp Rùa cổ kính soi mình yên ả giữa nhịp thở dịu dàng của Thủ đô nghìn năm văn hiến.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Mục 3: Hương vị cốm làng Vòng & trà chiều Hà Nội -->
+                <article class="grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-10 items-center">
+                    <div class="md:col-span-6 overflow-hidden rounded-2xl bg-sand shadow-md shadow-ink/5">
+                        <img
+                            src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=900&q=80"
+                            onerror="this.onerror=null;this.src='https://placehold.co/900x600/F1EAE0/A0522D?text=Tra+Chieu+Ha+Noi';"
+                            alt="Tách trà chiều ấm nóng gợi nhớ hương vị mùa thu Hà Nội"
+                            class="w-full h-64 sm:h-72 object-cover"
+                        >
+                    </div>
+                    <div class="md:col-span-6 space-y-3">
+                        <span class="font-serif italic text-lg text-terracotta font-semibold">Chương III</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ink">
+                            Hương vị cốm làng Vòng &amp; trà chiều Hà Nội
+                        </h3>
+                        <p class="text-mutedInk text-[15px] leading-relaxed">
+                            Nhắc đến thu Hà Nội không thể thiếu những hạt cốm non xanh mướt gói trong lá sen thơm dịu. Nhâm nhi chút cốm dẻo cùng tách trà chiều ấm nóng bên hiên nhà, cảm nhận trọn vẹn sự tinh tế, mộc mạc mà khó quên của ẩm thực mùa thu.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 5. FOOTER ĐƠN GIẢN -->
+    <footer class="bg-ink text-ivory/90 py-7 px-5 text-center border-t border-amberThu/30">
+        <p class="text-xs sm:text-sm font-medium tracking-wide">
+            © 2026 Phùng Gia Hoàng — Lớp 12A1 | Trường THPT Bắc Yên Sơn • Chủ đề: Mùa thu Hà Nội
+        </p>
+    </footer>
+
+    <!-- SCRIPT MENU DI ĐỘNG & ĐÁNH DẤU NAV ACTIVE -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+            const navItems = document.querySelectorAll('.nav-item');
+            const sections = ['trang-chu', 've-ban-than', 'lop-12a1', 'mua-thu-ha-noi'];
+
+            // Mở / đóng menu trên di động
+            menuToggle.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Đóng menu khi bấm chọn mục trên di động
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Cập nhật trạng thái active trên thanh điều hướng
+            const setActive = (id) => {
+                navItems.forEach(item => {
+                    const matched = item.getAttribute('href') === `#${id}`;
+                    item.classList.toggle('active', matched);
+                });
+            };
+
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const targetId = item.getAttribute('href').replace('#', '');
+                    setActive(targetId);
+                });
+            });
+
+            window.addEventListener('scroll', () => {
+                const scrollPos = window.scrollY + 180;
+                let current = 'trang-chu';
+                sections.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el && el.offsetTop <= scrollPos) {
+                        current = id;
+                    }
+                });
+                setActive(current);
+            });
+        });
+    </script>
 </body>
 </html>
